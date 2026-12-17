@@ -1,0 +1,31 @@
+/* MSI Fan Control - GNOME Shell extension styles */
+
+.msi-fan-status {
+    font-size: 0.86em;
+    opacity: 0.72;
+}
+
+.msi-fan-menu-header-item {
+    padding-bottom: 6px;
+}
+
+.msi-fan-menu-header-box {
+    spacing: 12px;
+}
+
+.msi-fan-menu-header-icon {
+    icon-size: 32px;
+}
+
+.msi-fan-menu-title {
+    font-weight: 700;
+}
+
+.msi-fan-menu-subtitle {
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+
+.msi-fan-panel-box {
+    spacing: 4px;
+}

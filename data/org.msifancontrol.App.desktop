@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=MSI Fan Control
+Comment=Fan modes, Cooler Boost and custom fan curves for MSI Prestige 15 A10SC
+Exec=msi-fan-control
+Icon=org.msifancontrol.App
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=fan;cooling;temperature;msi;cooler;boost;thermal;
+StartupNotify=true
+StartupWMClass=org.msifancontrol.App

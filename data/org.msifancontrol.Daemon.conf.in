@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <!-- Only root may provide the privileged fan-control service. -->
+  <policy user="root">
+    <allow own="org.msifancontrol.Daemon"/>
+    <allow send_destination="org.msifancontrol.Daemon"/>
+  </policy>
+  <!-- The desktop user may call the service (used by the app and shell toggle). -->
+  <policy user="@TARGET_USER@">
+    <allow send_destination="org.msifancontrol.Daemon"/>
+  </policy>
+</busconfig>

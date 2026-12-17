@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.msifancontrol.Daemon
+Exec=/bin/false
+User=root
+SystemdService=msi-fan-controld.service

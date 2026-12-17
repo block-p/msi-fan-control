@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MSI Fan Control Tray
+Comment=StatusNotifierItem tray indicator for MSI Fan Control
+Exec=msi-fan-tray
+Icon=org.msifancontrol.App
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

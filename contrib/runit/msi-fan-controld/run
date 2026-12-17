@@ -1,0 +1,6 @@
+#!/bin/sh
+# runit service for MSI Fan Control (optional; D-Bus activation also works).
+exec 2>&1
+modprobe msi-ec 2>/dev/null || true
+mountpoint -q /sys/kernel/debug || mount -t debugfs debugfs /sys/kernel/debug 2>/dev/null || true
+exec /usr/local/bin/msi-fan-controld

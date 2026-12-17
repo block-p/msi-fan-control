@@ -1,0 +1,18 @@
+#!/sbin/openrc-run
+# OpenRC service for MSI Fan Control (optional; D-Bus activation also works).
+description="MSI Fan Control privileged helper"
+command="/usr/local/bin/msi-fan-controld"
+command_background="yes"
+pidfile="/run/msi-fan-controld.pid"
+output_log="/var/log/msi-fan-controld.log"
+error_log="/var/log/msi-fan-controld.log"
+
+depend() {
+    need dbus
+    after modules
+}
+
+start_pre() {
+    modprobe msi-ec 2>/dev/null || true
+    mountpoint -q /sys/kernel/debug || mount -t debugfs debugfs /sys/kernel/debug 2>/dev/null || true
+}

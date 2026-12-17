@@ -1,0 +1,14 @@
+{
+  "uuid": "msi-fan-control@msi.local",
+  "name": "MSI Fan Control",
+  "description": "Fan mode, Cooler Boost, presets and quick access to the MSI Fan Control app for the MSI Prestige 15 A10SC (MS-16S3).",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49"
+  ],
+  "url": "https://github.com/block-p/msi-fan-control",
+  "version": 2
+}

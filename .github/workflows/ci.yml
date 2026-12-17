@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-gi gir1.2-glib-2.0 \
+            gir1.2-gtk-4.0 gir1.2-adw-1 desktop-file-utils
+
+      - name: Run unit tests
+        run: /usr/bin/python3 -m unittest discover -s tests -v
+
+      - name: Validate scripts, templates and extension
+        run: |
+          /usr/bin/python3 -m py_compile \
+            app/msi_fan_control.py \
+            daemon/msi_fan_controld.py \
+            tray/msi_fan_tray.py \
+            tests/test_app_logic.py \
+            tests/test_daemon_logic.py \
+            tests/test_tray_logic.py
+          bash -n install.sh uninstall.sh contrib/openrc/msi-fan-controld
+          sh -n contrib/runit/msi-fan-controld/run
+          /usr/bin/python3 -m json.tool extension/msi-fan-control@msi.local/metadata.json >/dev/null
+          desktop-file-validate \
+            data/org.msifancontrol.App.desktop \
+            data/org.msifancontrol.Tray.desktop
+          cp extension/msi-fan-control@msi.local/extension.js /tmp/extension.mjs
+          node --check /tmp/extension.mjs

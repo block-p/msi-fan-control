@@ -1,0 +1,10 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local daemon build output
+build/
+
+# Local environments and logs
+.venv/
+*.log
